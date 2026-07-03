@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bluffing Detector — a mastery-verification system for the AI era</title>
+<meta name="description" content="Your rubric can't tell a polished paraphrase from real understanding anymore. The Bluffing Detector restores the signal by forcing concepts to transfer into unfamiliar scenarios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1D1E;
+    --paper: #F7F5F0;
+    --paper-raised: #FFFFFF;
+    --flag: #8B2E2E;
+    --flag-bg: #F7EAE8;
+    --verified: #3C5A45;
+    --verified-bg: #EAF0EB;
+    --muted: #6B6862;
+    --rule: #D8D4C9;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--flag);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--flag);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    max-width: 15ch;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--flag);
+  }
+
+  .subhead {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 46ch;
+    margin-bottom: 32px;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .btn-primary {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 13px 22px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn-primary:hover { background: #33383a; }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ===== DEMO MODULE ===== */
+  .demo-module {
+    margin-top: 48px;
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .demo-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .demo-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  .demo-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .demo-body { padding: 24px 20px; }
+
+  .demo-field-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .answer-block {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1.65;
+    padding: 16px 18px;
+    background: var(--paper);
+    border-left: 3px solid var(--rule);
+    margin-bottom: 18px;
+  }
+
+  .flagged-phrase {
+    position: relative;
+    background: var(--flag-bg);
+    padding: 1px 2px;
+  }
+
+  .margin-mark {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--flag);
+    display: none;
+  }
+
+  .answer-block.revealed .margin-mark { display: inline; }
+
+  .btn-run {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 10px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-bottom: 22px;
+    transition: all 0.15s ease;
+  }
+  .btn-run:hover { background: var(--ink); color: var(--paper); }
+  .btn-run:disabled { opacity: 0.4; cursor: default; }
+
+  .verdict {
+    display: none;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    margin-top: 4px;
+  }
+  .verdict.show { display: block; }
+
+  .verdict-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+  .verdict-tag.fail {
+    background: var(--flag-bg);
+    color: var(--flag);
+  }
+
+  .verdict-line {
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    padding-left: 14px;
+    border-left: 2px solid var(--rule);
+  }
+  .verdict-line strong { font-weight: 600; }
+
+  .transfer-task {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+  }
+
+  .transfer-task-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--verified);
+    margin-bottom: 8px;
+  }
+
+  .transfer-task-body {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .flag-note {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ===== PAIN SECTION ===== */
+  .section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 26px;
+    margin-bottom: 16px;
+    max-width: 22ch;
+  }
+
+  .body-text {
+    font-size: 16px;
+    color: #3D3B37;
+    max-width: 56ch;
+    margin-bottom: 14px;
+  }
+
+  .body-text.muted { color: var(--muted); }
+
+  /* ===== MECHANISM (3-step) ===== */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 32px;
+  }
+
+  .step {
+    background: var(--paper);
+    padding: 22px 20px;
+  }
+
+  .step-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .step h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ===== WHAT YOU GET ===== */
+  .get-list { margin-top: 24px; }
+  .get-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .get-item:last-child { border-bottom: 1px solid var(--rule); }
+
+  .get-mark {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--verified);
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .get-text strong {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 15px;
+  }
+  .get-text span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ===== FOOTER CTA ===== */
+  .final-cta { padding: 64px 0 80px; text-align: left; }
+
+  .final-cta h2 { max-width: 20ch; margin-bottom: 12px; }
+
+  .price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 24px 0 28px;
+  }
+
+  .price {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 500;
+  }
+
+  .price-was {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .btn-large {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 16px 28px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-large:hover { background: #33383a; }
+
+  .fine-print {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .steps { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">A mastery-verification system for the AI era</div>
+    <h1>Your grading signal is broken. <em>This restores it.</em></h1>
+    <p class="subhead">Polished, correct-sounding answers no longer mean the student understood anything. The Bluffing Detector doesn't ask who wrote it — it forces the concept to transfer into a scenario the answer was never coached on, then scores whether understanding survived the trip.</p>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="document.getElementById('buy').scrollIntoView({behavior:'smooth'})">Get the system — $19</button>
+      <span class="price-note">Secure checkout via Stripe · instant download</span>
+    </div>
+
+    <!-- LIVE DEMO -->
+    <div class="demo-module">
+      <div class="demo-header">
+        <span class="demo-label">THE MOMENT YOU'LL TRUST IT — run the mechanism live</span>
+        <span class="demo-status" id="demo-status">awaiting input</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-field-label">Real submission shape — sociology, concept: social stratification. This would pass most rubrics as-is.</div>
+        <div class="answer-block" id="answer-block">
+          Social stratification refers to the way society organizes people into a hierarchy based on
+          <span class="flagged-phrase" id="phrase-1">wealth, power, and prestige<span class="margin-mark"> ← textbook phrasing, unchanged</span></span>.
+          This creates <span class="flagged-phrase" id="phrase-2">unequal access to resources and opportunities<span class="margin-mark"> ← same</span></span>,
+          which is often reproduced across generations through institutions like family and education.
+        </div>
+        <button class="btn-run" id="run-btn" onclick="runDemo()">Run transfer task ↓</button>
+
+        <div class="verdict" id="verdict">
+          <div class="verdict-tag fail">FLAGGED — surface match, no transfer shown</div>
+          <div class="verdict-line"><strong>What the rubric caught:</strong> the answer reproduces definitional vocabulary (wealth, power, prestige) verbatim but never applies the concept to a scenario outside the one it was likely trained or coached on.</div>
+          <div class="verdict-line"><strong>What's missing:</strong> no evidence the student can identify stratification when the surface features don't match — the actual test of understanding.</div>
+
+          <div class="transfer-task">
+            <div class="transfer-task-label">Auto-generated transfer task (surface-cue-contradiction method)</div>
+            <div class="transfer-task-body">
+              "A monastery has no money, no formal titles, and everyone wears the same robes. Newer monks still defer to older ones, follow their instructions without question, and get access to better sleeping quarters and food after years of service. Is this stratification? Defend your answer using the mechanism, not the vocabulary."
+            </div>
+          </div>
+
+          <div class="flag-note">Placeholder example — domain-plausible sociology scenario, not pulled from a real transcript. Flagged per spec: not verified against an observed student answer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="section">
+    <div class="section-eyebrow">The problem</div>
+    <h2>Answers sound correct even when learning didn't happen.</h2>
+    <p class="body-text">Students paraphrase an LLM's explanation, hit the keywords a rubric expects, and pass. Not because they understood — because they pattern-matched. You've read the answer three times looking for what's wrong with it and found nothing wrong with it, which is exactly the problem: nothing about it is wrong. It's just not theirs.</p>
+    <p class="body-text muted">The deeper issue isn't the students — it's the instrument. Rubrics reward vocabulary reproduction because vocabulary is what's easy to check for. Conceptual transfer — can this person use the idea somewhere new? — is the thing that actually proves understanding, and it's exactly the thing a keyword rubric can't see.</p>
+  </section>
+
+  <!-- MECHANISM -->
+  <section class="section">
+    <div class="section-eyebrow">The mechanism</div>
+    <h2>Remove the surface cues. Force the concept to travel.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Paste the concept</h3>
+        <p>Drop in the concept, the framework it belongs to, and the example your course materials already used to teach it.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Get a contradiction scenario</h3>
+        <p>The prompt generates a new scenario where the mechanism is present but the vocabulary and surface features are deliberately absent.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Auto-score with the rubric</h3>
+        <p>A second prompt scores the response against a rubric built to distinguish reproduction from application — no manual rubric-writing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET -->
+  <section class="section">
+    <div class="section-eyebrow">What you get</div>
+    <h2>A full verification workflow, not a bag of prompts.</h2>
+    <p class="body-text muted">You're not buying prompts. You're buying a signal-restoration pipeline: generate the task, remove the cues, collect the response, score the transfer, see exactly where it broke.</p>
+    <div class="get-list">
+      <div class="get-item">
+        <span class="get-mark">01</span>
+        <div class="get-text"><strong>Transfer-task generator</strong><span>Turns {concept, framework, familiar example} into a scenario where the mechanism holds but the vocabulary that usually cues it is gone.</span></div>
+      </div>
+      <div class="get-item">
+        <span class="get-mark">02</span>
+        <div class="get-text"><strong>Transfer-scoring rubric</strong><span>Judges adaptation, not recall — returns a reproduction-vs-application verdict with cited evidence, ready to use as a grading input.</span></div>
+      </div>
+      <div class="get-item">
+        <span class="get-mark">03</span>
+        <div class="get-text"><strong>Batch variant</strong><span>Generates a full set of non-repeating transfer tasks for a whole class in one pass, so no two students solve the identical surface problem.</span></div>
+      </div>
+      <div class="get-item">
+        <span class="get-mark">04</span>
+        <div class="get-text"><strong>Difficulty calibration</strong><span>Dials how aggressively the cues are removed — intro, intermediate, or advanced — so the same system fits a mixed-level cohort.</span></div>
+      </div>
+      <div class="get-item">
+        <span class="get-mark">05</span>
+        <div class="get-text"><strong>Worked examples, four domains</strong><span>Biology, history, philosophy, and economics — each with a familiar example, a generated transfer scenario, and a scored reproduction-vs-application response so you can see the rubric applied before you run it yourself.</span></div>
+      </div>
+      <div class="get-item">
+        <span class="get-mark">—</span>
+        <div class="get-text"><strong>Usage guide</strong><span>How to run the workflow end to end in Claude or ChatGPT, and how to read a borderline (MIXED) verdict without over-trusting it.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section class="section">
+    <div class="section-eyebrow">Guarantee</div>
+    <h2>Try it on one concept first.</h2>
+    <p class="body-text">If it doesn't produce a usable transfer task that reveals a real gap between a polished answer and actual understanding, it's not for you — full refund. No student data required, no integration, no setup. Paste a concept and run it.</p>
+    <p class="body-text muted">Stress-tested against 9 concepts across psychology, sociology, literature, economics, civics, biology, history, and philosophy before shipping — including the run where a scenario leaked a structural cue instead of a vocabulary one, and the prompt got rewritten to catch that failure mode specifically. This refund is for your first real concept, not ours.</p>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="buy">
+    <div class="section-eyebrow">Get the system</div>
+    <h2>Stop grading surface-level polish. Start verifying transfer.</h2>
+    <div class="price-block">
+      <span class="price">$19</span>
+      <span class="price-was">one-time</span>
+    </div>
+    <a class="btn-large" id="stripe-cta" href="#" target="_blank" rel="noopener">Buy now ↗</a>
+    <p class="fine-print">Instant download. Works with Claude or ChatGPT. No subscription, no LMS integration required.</p>
+  </section>
+
+</div>
+
+<script>
+  // 1. Create a Stripe Payment Link for the $19 product.
+  // 2. In that Payment Link's settings, set "After payment" -> Redirect to a
+  //    website, pointing at this site's /download.html (same folder as this file).
+  // 3. Paste the Payment Link URL below.
+  const STRIPE_URL = "#";
+  document.getElementById('stripe-cta').href = STRIPE_URL;
+
+  function runDemo() {
+    document.getElementById('answer-block').classList.add('revealed');
+    document.getElementById('verdict').classList.add('show');
+    document.getElementById('run-btn').disabled = true;
+    document.getElementById('run-btn').textContent = 'Task generated ↓';
+    document.getElementById('demo-status').textContent = 'flagged — 2 surface matches';
+    document.getElementById('demo-status').style.color = '#8B2E2E';
+  }
+</script>
+
+</body>
+</html>

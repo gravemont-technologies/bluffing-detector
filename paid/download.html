@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your download — The Bluffing Detector</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1A1D1E;
+    --paper: #F7F5F0;
+    --paper-raised: #FFFFFF;
+    --flag: #8B2E2E;
+    --verified: #3C5A45;
+    --verified-bg: #EAF0EB;
+    --muted: #6B6862;
+    --rule: #D8D4C9;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 72px 24px; }
+
+  .verified-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--verified-bg);
+    color: var(--verified);
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(28px, 5vw, 38px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .subhead {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 46ch;
+    margin-bottom: 32px;
+  }
+
+  .download-card {
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+
+  .download-card-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .download-card-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .btn-large {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 16px 28px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .btn-large:hover { background: #33383a; }
+
+  .contents-list { margin: 32px 0; }
+  .contents-item {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .contents-item:last-child { border-bottom: 1px solid var(--rule); }
+  .contents-mark {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--verified);
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  .fine-print {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+  .fine-print a { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="verified-tag">✓ PAYMENT CONFIRMED</div>
+  <h1>Your download is ready.</h1>
+  <p class="subhead">Save the zip now — this page isn't emailed to you automatically, so don't close it until the download finishes.</p>
+
+  <div class="download-card">
+    <div class="download-card-label">File</div>
+    <div class="download-card-name">Bluffing-Detector-Prompt-Pack.zip</div>
+    <a class="btn-large" href="./Bluffing-Detector-Prompt-Pack.zip" download>Download the pack ↓</a>
+  </div>
+
+  <div class="contents-list">
+    <div class="contents-item"><span class="contents-mark">01</span><span>Transfer-task generator</span></div>
+    <div class="contents-item"><span class="contents-mark">02</span><span>Transfer-scoring rubric</span></div>
+    <div class="contents-item"><span class="contents-mark">03</span><span>Batch variant</span></div>
+    <div class="contents-item"><span class="contents-mark">04</span><span>Difficulty calibration</span></div>
+    <div class="contents-item"><span class="contents-mark">05</span><span>Worked examples — four domains, scored</span></div>
+    <div class="contents-item"><span class="contents-mark">—</span><span>Usage guide (start here)</span></div>
+  </div>
+
+  <p class="fine-print">Lost this page after closing it? Forward your Stripe receipt to
+  <a href="mailto:gravemonttechnologies@gmail.com">gravemonttechnologies@gmail.com</a> and the pack will be resent.</p>
+</div>
+
+</body>
+</html>
